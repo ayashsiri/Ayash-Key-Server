@@ -5,17 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050d1b">
-<title>Ayash Sensy Pro | Key Verification</title>
+<title>Ayash Sensy Pro | Key Server</title>
 
 <style>
 :root{
   --bg:#050d1b;
   --cyan:#00e4dc;
-  --cyan2:#00d4b8;
   --pink:#ff4f83;
   --text:#eaf1fb;
   --muted:#8c9bb2;
-  --line:#244057;
 }
 *{box-sizing:border-box}
 body{
@@ -114,8 +112,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .secondary.visible{display:block}
 .return{
   display:none;color:#00151d;
-  background:linear-gradient(100deg,#b5f8ef,#65d8ce);
-  min-height:52px;font-size:13px;
+  background:linear-gradient(100deg,#08c5e0,#00dfb9);
+  min-height:58px;font-size:14px;
 }
 .return.visible{display:block}
 .note{
@@ -135,6 +133,31 @@ button:disabled{opacity:.55;cursor:not-allowed}
 footer{
   text-align:center;color:#5f748d;font-size:11px;
   font-weight:900;letter-spacing:3px;margin-top:31px;
+}
+.used-screen{display:none;text-align:center}
+.used-screen.visible{display:block}
+.used-icon{
+  width:108px;height:108px;border:3px solid var(--pink);
+  border-radius:50%;display:grid;place-items:center;
+  margin:0 auto 25px;color:var(--pink);
+  font-size:48px;font-weight:900;
+  box-shadow:0 0 28px #ff4f8320;
+}
+.used-title{
+  color:#ff7399;
+  font-size:clamp(23px,5vw,30px);
+  font-weight:900;letter-spacing:.5px;
+  margin:0 0 15px;
+}
+.used-desc{
+  color:#a8b8ca;font-size:14px;
+  line-height:1.9;margin:0 auto 28px;
+  max-width:480px;
+}
+.used-return{
+  display:block;color:#00151d;
+  background:linear-gradient(100deg,#08c5e0,#00dfb9);
+  min-height:62px;
 }
 @media(max-width:390px){
   .page{padding:42px 16px 30px}
@@ -158,53 +181,75 @@ footer{
 
 <section class="card">
 
-  <div class="eyebrow">
-    <span class="dot"></span>
-    KEY VERIFICATION
+  <!-- ALREADY USED SCREEN -->
+  <div class="used-screen" id="usedScreen">
+    <div class="used-icon">🚫</div>
+
+    <h2 class="used-title">Link Already Used</h2>
+
+    <p class="used-desc">
+      This verification link has already revealed a key.
+      Refreshing, reopening, or sharing the same URL cannot
+      reveal another key. Return to Steps to create a new
+      verification link.
+    </p>
+
+    <button class="used-return" id="usedReturnBtn">
+      RETURN TO STEPS
+    </button>
   </div>
 
-  <div class="icon" id="statusIcon">✓</div>
+  <!-- NORMAL KEY SERVER SCREEN -->
+  <div id="mainScreen">
 
-  <h2 id="heading">Generate Your Access Key</h2>
-
-  <p class="desc" id="description">
-    Press the button below to generate your secure access key.
-  </p>
-
-  <div class="keybox" id="keyBox">
-    <div class="keylabel">YOUR ACCESS KEY</div>
-    <div class="keyvalue" id="keyValue"></div>
-    <div class="keymeta" id="keyMeta">
-      Keep this key private.
+    <div class="eyebrow">
+      <span class="dot"></span>
+      KEY VERIFICATION
     </div>
-    <div class="countdown" id="countdown"></div>
-  </div>
 
-  <div class="actions">
-    <button class="primary" id="generateBtn">
-      GENERATE ACCESS KEY
-    </button>
+    <div class="icon" id="statusIcon">✓</div>
 
-    <button class="secondary" id="copyBtn">
-      COPY ACCESS KEY
-    </button>
+    <h2 id="heading">Generate Your Access Key</h2>
 
-    <button class="return" id="returnBtn">
-      RETURN TO VERIFICATION
-    </button>
-  </div>
+    <p class="desc" id="description">
+      Press the button below to generate your secure access key.
+    </p>
 
-  <div class="note">
-    <span>⚠️</span>
-    <div>
-      <strong>Security Notice</strong><br>
-      Never share your access key or admin credentials.
-      Keys are generated and checked by the secure server.
+    <div class="keybox" id="keyBox">
+      <div class="keylabel">YOUR ACCESS KEY</div>
+      <div class="keyvalue" id="keyValue"></div>
+      <div class="keymeta" id="keyMeta">
+        Keep this key private.
+      </div>
+      <div class="countdown" id="countdown"></div>
     </div>
+
+    <div class="actions">
+      <button class="primary" id="generateBtn">
+        GENERATE ACCESS KEY
+      </button>
+
+      <button class="secondary" id="copyBtn">
+        COPY ACCESS KEY
+      </button>
+
+      <button class="return" id="returnBtn">
+        RETURN TO VERIFICATION
+      </button>
+    </div>
+
+    <div class="note">
+      <span>⚠️</span>
+      <div>
+        <strong>Security Notice</strong><br>
+        Never share your access key or admin credentials.
+        Each verification link can reveal only one key.
+      </div>
+    </div>
+
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+
   </div>
-
-  <div class="message" id="message" role="status" aria-live="polite"></div>
-
 </section>
 
 <footer>AYASH SECURITY SYSTEM</footer>
@@ -213,19 +258,23 @@ footer{
 <script>
 "use strict";
 
-/* YOUR DEPLOYED CLOUDFLARE WORKER */
+/* CLOUDFLARE WORKER */
 const WORKER_URL =
   "https://ayashsiri-key-api.ayaskanta98.workers.dev";
 
-/* YOUR VERIFICATION WEBSITE */
-const DEFAULT_RETURN_URL =
+/* VERIFICATION PAGE */
+const RETURN_URL =
   "https://ayashsiri.github.io/Ayash-Verification/";
 
-/* READ UNIQUE TOKEN FROM VPLINK REDIRECT URL */
-const urlParams = new URLSearchParams(window.location.search);
-const linkToken = urlParams.get("token");
+/* READ TOKEN */
+const params = new URLSearchParams(window.location.search);
+const linkToken = params.get("token");
 
 /* ELEMENTS */
+const mainScreen = document.getElementById("mainScreen");
+const usedScreen = document.getElementById("usedScreen");
+const usedReturnBtn = document.getElementById("usedReturnBtn");
+
 const generateBtn = document.getElementById("generateBtn");
 const copyBtn = document.getElementById("copyBtn");
 const returnBtn = document.getElementById("returnBtn");
@@ -241,9 +290,30 @@ const description = document.getElementById("description");
 const statusIcon = document.getElementById("statusIcon");
 
 let generatedKey = "";
-let returnUrl = DEFAULT_RETURN_URL;
 let countdownTimer = null;
 let requestStarted = false;
+
+/* LOCAL MARKER FOR REFRESH / REOPEN IN THIS BROWSER */
+const usedStorageKey = linkToken
+  ? "ayash_used_token_" + linkToken
+  : null;
+
+/* SHOW ALREADY USED SCREEN */
+function showAlreadyUsed() {
+  clearInterval(countdownTimer);
+
+  mainScreen.style.display = "none";
+  usedScreen.classList.add("visible");
+
+  document.title = "Link Already Used | Ayash Sensy Pro";
+}
+
+/* RETURN TO STEPS */
+function returnToSteps() {
+  window.location.assign(RETURN_URL);
+}
+
+usedReturnBtn.addEventListener("click", returnToSteps);
 
 /* MESSAGE */
 function showMessage(text) {
@@ -256,7 +326,7 @@ function hideMessage() {
   message.classList.remove("visible");
 }
 
-/* ERROR SCREEN */
+/* ERROR DISPLAY */
 function showError(title, detail) {
   heading.textContent = title;
   description.textContent = detail;
@@ -266,19 +336,24 @@ function showError(title, detail) {
   statusIcon.style.borderColor = "var(--pink)";
 }
 
-/* TOKEN CHECK */
+/* CHECK TOKEN */
 if (!linkToken) {
   generateBtn.disabled = true;
   generateBtn.textContent = "ACCESS TOKEN MISSING";
 
   showError(
     "Access Token Missing",
-    "This page must be opened using the unique Vplink generated by the Ayash Verification page."
+    "Open this page using the unique Vplink generated from the Verification page."
   );
 
   showMessage(
-    "TOKEN NOT FOUND — Open the latest Vplink URL. The link must contain ?token= followed by your unique token."
+    "TOKEN NOT FOUND — Your URL must contain ?token= followed by your unique token."
   );
+}
+
+/* CHECK LOCAL USED MARKER ON PAGE LOAD */
+if (linkToken && localStorage.getItem(usedStorageKey) === "yes") {
+  showAlreadyUsed();
 }
 
 /* COUNTDOWN */
@@ -290,7 +365,7 @@ function startCountdown(seconds) {
   function update() {
     if (remaining <= 0) {
       clearInterval(countdownTimer);
-      countdown.textContent = "KEY EXPIRED — Generate a fresh key.";
+      countdown.textContent = "KEY EXPIRED — Create a new verification link.";
       keyMeta.textContent = "This key is no longer valid.";
       return;
     }
@@ -308,14 +383,7 @@ function startCountdown(seconds) {
 /* GENERATE KEY */
 generateBtn.addEventListener("click", async () => {
 
-  if (requestStarted) return;
-
-  if (!linkToken) {
-    showMessage(
-      "Token missing. Please open the latest Vplink generated from the Verification page."
-    );
-    return;
-  }
+  if (requestStarted || !linkToken) return;
 
   requestStarted = true;
   generateBtn.disabled = true;
@@ -346,25 +414,28 @@ generateBtn.addEventListener("click", async () => {
       throw new Error("Server returned an invalid response.");
     }
 
+    /* TOKEN ALREADY USED ON SERVER */
+    if (
+      response.status === 410 ||
+      data.error === "ALREADY LINK USED"
+    ) {
+      localStorage.setItem(usedStorageKey, "yes");
+      showAlreadyUsed();
+      return;
+    }
+
     if (!response.ok || data.success !== true || !data.key) {
-
-      if (response.status === 410) {
-        throw new Error(
-          "This Vplink token has already been used. Please return to the Verification page and generate a fresh Vplink."
-        );
-      }
-
       throw new Error(
         data.error || "Key generation failed. Please try again."
       );
     }
 
-    /* SAVE GENERATED KEY */
+    /* MARK TOKEN AS USED IN THIS BROWSER */
+    localStorage.setItem(usedStorageKey, "yes");
+
     generatedKey = data.key;
-    returnUrl = data.return_url || DEFAULT_RETURN_URL;
 
     keyValue.textContent = generatedKey;
-
     keyMeta.textContent =
       "Server-issued key · Keep this key private.";
 
@@ -379,7 +450,7 @@ generateBtn.addEventListener("click", async () => {
     heading.textContent = "Access Key Generated";
 
     description.textContent =
-      "Your secure access key is ready. Copy your key, then return to the Verification page and enter it.";
+      "Your secure access key is ready. Copy it and return to the Verification page.";
 
     generateBtn.textContent = "KEY GENERATED";
     generateBtn.disabled = true;
@@ -387,14 +458,14 @@ generateBtn.addEventListener("click", async () => {
     startCountdown(data.expires_in || 180);
 
     showMessage(
-      "Success! Your access key has been generated by the secure server. Copy it before returning to Verification."
+      "Success! Your key has been generated. This verification link cannot be used again."
     );
 
   } catch (error) {
 
     showMessage(
       error.message ||
-      "Server connection failed. Please check your internet connection and try again."
+      "Server connection failed. Please try again."
     );
 
     generateBtn.textContent = "TRY AGAIN";
@@ -411,15 +482,11 @@ copyBtn.addEventListener("click", async () => {
   if (!generatedKey) return;
 
   try {
-
     await navigator.clipboard.writeText(generatedKey);
     copyBtn.textContent = "COPIED ✓";
-
   } catch {
 
-    /* FALLBACK FOR BROWSERS WITHOUT CLIPBOARD ACCESS */
     const temporaryInput = document.createElement("textarea");
-
     temporaryInput.value = generatedKey;
     temporaryInput.style.position = "fixed";
     temporaryInput.style.opacity = "0";
@@ -439,20 +506,8 @@ copyBtn.addEventListener("click", async () => {
 });
 
 /* RETURN TO VERIFICATION */
-returnBtn.addEventListener("click", () => {
+returnBtn.addEventListener("click", returnToSteps);
 
-  try {
-    const destination = new URL(returnUrl);
-
-    /* Do not put the access key in the URL.
-       User must paste it into the Verification page. */
-
-    window.location.assign(destination.toString());
-
-  } catch {
-    window.location.assign(DEFAULT_RETURN_URL);
-  }
-});
 </script>
 </body>
 </html>
