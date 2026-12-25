@@ -5,509 +5,628 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050d1b">
-<title>Ayash Sensy Pro | Key Server</title>
+<title>AYASH PANELS STORE</title>
 
 <style>
 :root{
-  --bg:#050d1b;
-  --cyan:#00e4dc;
-  --pink:#ff4f83;
-  --text:#eaf1fb;
-  --muted:#8c9bb2;
+  --bg:#040b17;
+  --panel:#0c192b;
+  --panel2:#101f35;
+  --line:#263f59;
+  --blue:#078cff;
+  --cyan:#00dce7;
+  --green:#00e6a0;
+  --red:#ff526b;
+  --text:#eef7ff;
+  --muted:#8297b0;
 }
-*{box-sizing:border-box}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
-  margin:0;min-height:100vh;color:var(--text);
-  font-family:"Trebuchet MS",Arial,sans-serif;
-  letter-spacing:.4px;
-  background:radial-gradient(ellipse at 50% 26%,#0c2941 0%,#071629 42%,#040b17 100%);
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% -10%,rgba(0,140,255,.19),transparent 42%),
+    radial-gradient(circle at 100% 100%,rgba(0,220,231,.08),transparent 35%),
+    var(--bg);
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 15px;
 }
-.page{
-  width:min(100%,680px);margin:auto;
-  padding:clamp(44px,11vh,100px) 22px 36px;
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(rgba(0,160,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,160,255,.025) 1px,transparent 1px);
+  background-size:35px 35px;
 }
-header{text-align:center;margin-bottom:36px}
-.logo{
-  width:136px;height:136px;border:1px solid #286078;
-  border-radius:42px;margin:0 auto 24px;
-  display:grid;place-items:center;color:var(--cyan);
-  font:bold 66px Arial;
-  background:linear-gradient(145deg,#0c2338,#071525);
-  box-shadow:0 0 36px #00e4dc14,inset 0 0 25px #00e4dc0b;
+
+.wrapper{
+  width:100%;
+  max-width:420px;
+  position:relative;
+  z-index:1;
 }
-h1{
-  font-size:clamp(23px,5vw,32px);
-  letter-spacing:2px;margin:0 0 10px;font-weight:900;
+
+.header{
+  text-align:center;
+  margin-bottom:24px;
 }
-.subtitle{
-  margin:0;color:#91a4bb;font-size:14px;
-  font-weight:700;letter-spacing:2px;
+
+.brand-icon{
+  width:63px;
+  height:63px;
+  border-radius:19px;
+  margin:0 auto 13px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  font-weight:900;
+  color:white;
+  background:linear-gradient(140deg,#078cff,#00dce7);
+  box-shadow:0 0 28px rgba(0,180,255,.24);
+  border:1px solid rgba(255,255,255,.18);
 }
-.card{
-  border:1px solid #29465c;border-radius:34px;
-  background:linear-gradient(145deg,#102238ed,#0b1b2ef2);
-  padding:28px 24px 26px;
-  box-shadow:0 22px 55px #0006,inset 0 1px #ffffff08;
+
+.header h1{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1.1px;
 }
-.eyebrow{
-  display:flex;align-items:center;justify-content:center;
-  gap:12px;color:var(--pink);font-size:15px;
-  font-weight:900;letter-spacing:2px;margin:0 0 26px;
+
+.header p{
+  margin-top:7px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--cyan);
+  font-weight:bold;
 }
-.dot{
-  width:13px;height:13px;border-radius:50%;
-  background:var(--pink);box-shadow:0 0 15px #ff4f83a8;
+
+.board{
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(16,31,53,.98),rgba(7,17,32,.98));
+  border-radius:21px;
+  padding:22px 19px;
+  box-shadow:0 20px 60px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.035);
 }
-.icon{
-  width:104px;height:104px;border:3px solid var(--cyan);
-  border-radius:50%;display:grid;place-items:center;
-  margin:0 auto 25px;color:var(--cyan);
-  font-size:48px;font-weight:900;
-  text-shadow:0 0 18px #00e4dc55;
+
+.board-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:17px;
+  border-bottom:1px solid rgba(100,150,200,.13);
+  margin-bottom:20px;
 }
-h2{
-  text-align:center;font-size:clamp(22px,5vw,29px);
-  margin:0 0 14px;letter-spacing:.5px;
+
+.board-title{
+  font-size:10px;
+  letter-spacing:1.7px;
+  font-weight:bold;
+  color:#b8d8f4;
 }
-.desc{
-  text-align:center;color:#a8b8ca;font-size:15px;
-  line-height:1.8;margin:0 auto 26px;max-width:490px;
+
+.online{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--green);
+  font-size:9px;
+  font-weight:bold;
+  letter-spacing:1px;
 }
-.keybox{
-  display:none;margin:0 0 20px;padding:17px 14px;
-  border:1px dashed #168b91;border-radius:17px;
-  background:#061728;text-align:center;
+
+.online i{
+  width:7px;
+  height:7px;
+  display:block;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 9px var(--green);
 }
-.keybox.visible{display:block}
-.keylabel{
-  color:#8ba3b8;font-size:11px;font-weight:800;
-  letter-spacing:2px;margin-bottom:10px;
+
+.hero{
+  text-align:center;
+  padding:5px 0 19px;
 }
-.keyvalue{
-  font:700 17px/1.6 "Courier New",monospace;
-  color:var(--cyan);overflow-wrap:anywhere;
-  letter-spacing:1.5px;user-select:all;
+
+.hero-icon{
+  width:76px;
+  height:76px;
+  border:1px solid rgba(0,220,231,.24);
+  background:linear-gradient(145deg,rgba(0,140,255,.17),rgba(0,220,231,.07));
+  border-radius:23px;
+  margin:0 auto 17px;
+  display:grid;
+  place-items:center;
+  font-size:31px;
+  box-shadow:0 0 25px rgba(0,170,255,.08);
 }
-.keymeta{font-size:11px;color:#8094aa;margin-top:8px}
-.countdown{
-  color:#f6c45b;font-size:12px;font-weight:800;
-  margin-top:10px;
+
+.hero h2{
+  font-size:21px;
+  margin-bottom:9px;
 }
-.actions{display:grid;gap:12px}
-button{
-  width:100%;min-height:66px;border:0;border-radius:22px;
-  cursor:pointer;font-size:16px;font-weight:900;
-  letter-spacing:1.3px;transition:transform .15s,filter .15s;
+
+.hero p{
+  font-size:11px;
+  line-height:1.7;
+  color:var(--muted);
+  max-width:285px;
+  margin:auto;
 }
-button:active{transform:scale(.985)}
-button:disabled{opacity:.55;cursor:not-allowed}
-.primary{
-  color:#00151d;background:linear-gradient(100deg,#08c5e0,#00dfb9);
-  box-shadow:0 9px 26px #00d9c52a;
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:4px 0 20px;
 }
+
+.stat{
+  border:1px solid rgba(90,145,200,.18);
+  background:rgba(255,255,255,.025);
+  border-radius:12px;
+  padding:12px 5px;
+  text-align:center;
+}
+
+.stat small{
+  display:block;
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:.6px;
+  margin-bottom:8px;
+}
+
+.stat strong{
+  font-size:10px;
+  color:#dff6ff;
+}
+
+.stat .good{color:var(--green)}
+
+.action{
+  width:100%;
+  border:0;
+  border-radius:11px;
+  padding:15px 12px;
+  background:linear-gradient(100deg,#087dff,#00cfe0);
+  color:white;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.1px;
+  cursor:pointer;
+  box-shadow:0 7px 23px rgba(0,140,255,.22);
+  transition:.2s;
+}
+
+.action:active{transform:scale(.98)}
+.action:disabled{opacity:.55;cursor:not-allowed}
+
 .secondary{
-  display:none;color:#d9fafa;background:#123447;
-  border:1px solid #1b6974;min-height:52px;font-size:13px;
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:13px;
+  background:rgba(255,255,255,.035);
+  color:#dceeff;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.8px;
+  margin-top:10px;
+  cursor:pointer;
 }
-.secondary.visible{display:block}
-.return{
-  display:none;color:#00151d;
-  background:linear-gradient(100deg,#08c5e0,#00dfb9);
-  min-height:58px;font-size:14px;
-}
-.return.visible{display:block}
-.note{
-  display:flex;gap:10px;padding:14px 13px;
-  border:1px solid #344457;background:#171f2c;
-  border-radius:16px;margin-top:21px;color:#a0afc1;
-  font-size:11px;line-height:1.7;
-}
-.note strong{color:#f6c45b}
+
 .message{
-  display:none;margin-top:16px;padding:13px;
-  border-radius:13px;background:#171f2b;
-  border:1px solid #34475b;color:#c2d0df;
-  font-size:12px;line-height:1.7;overflow-wrap:anywhere;
+  display:none;
+  border:1px solid rgba(255,82,107,.25);
+  color:#ffb5c0;
+  background:rgba(255,82,107,.07);
+  padding:12px;
+  margin-top:14px;
+  border-radius:10px;
+  font-size:11px;
+  text-align:center;
+  line-height:1.6;
 }
-.message.visible{display:block}
-footer{
-  text-align:center;color:#5f748d;font-size:11px;
-  font-weight:900;letter-spacing:3px;margin-top:31px;
+
+.key-board{
+  border:1px solid rgba(0,220,231,.27);
+  background:linear-gradient(135deg,rgba(0,140,255,.09),rgba(0,220,231,.04));
+  border-radius:14px;
+  padding:17px 12px;
+  margin:17px 0 13px;
+  text-align:center;
 }
-.used-screen{display:none;text-align:center}
-.used-screen.visible{display:block}
-.used-icon{
-  width:108px;height:108px;border:3px solid var(--pink);
-  border-radius:50%;display:grid;place-items:center;
-  margin:0 auto 25px;color:var(--pink);
-  font-size:48px;font-weight:900;
-  box-shadow:0 0 28px #ff4f8320;
+
+.key-board small{
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-bottom:12px;
 }
-.used-title{
-  color:#ff7399;
-  font-size:clamp(23px,5vw,30px);
-  font-weight:900;letter-spacing:.5px;
-  margin:0 0 15px;
+
+#keyText{
+  color:var(--cyan);
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:2px;
+  overflow-wrap:anywhere;
+  user-select:all;
 }
-.used-desc{
-  color:#a8b8ca;font-size:14px;
-  line-height:1.9;margin:0 auto 28px;
-  max-width:480px;
+
+.timer-board{
+  border:1px solid rgba(90,145,200,.18);
+  border-radius:12px;
+  padding:13px;
+  text-align:center;
+  margin-top:13px;
+  background:rgba(255,255,255,.025);
 }
-.used-return{
-  display:block;color:#00151d;
-  background:linear-gradient(100deg,#08c5e0,#00dfb9);
-  min-height:62px;
+
+.timer-board small{
+  display:block;
+  font-size:9px;
+  color:var(--muted);
+  letter-spacing:1.5px;
 }
-@media(max-width:390px){
-  .page{padding:42px 16px 30px}
-  .logo{width:112px;height:112px;border-radius:36px}
-  .card{padding:24px 17px 20px;border-radius:28px}
-  .eyebrow{font-size:12px}
-  .desc{font-size:13px}
-  button{min-height:60px}
+
+#countdown{
+  display:block;
+  margin-top:7px;
+  font-size:25px;
+  font-weight:900;
+  color:var(--green);
+}
+
+.footer{
+  text-align:center;
+  color:#647e99;
+  font-size:9px;
+  letter-spacing:1.8px;
+  margin-top:20px;
+  line-height:1.8;
+}
+
+.footer strong{color:#9ebbd7}
+
+.hidden{display:none!important}
+
+@media(max-width:370px){
+  .header h1{font-size:20px}
+  .board{padding:19px 15px}
+  #keyText{font-size:16px}
 }
 </style>
 </head>
 
 <body>
-<main class="page">
 
-<header>
-  <div class="logo">A</div>
-  <h1>AYASH SENSY PRO</h1>
-  <p class="subtitle">SECURE ACCESS KEY SERVER</p>
-</header>
+<div class="wrapper">
 
-<section class="card">
+  <header class="header">
+    <div class="brand-icon">A</div>
+    <h1>AYASH PANELS STORE</h1>
+    <p>SECURE ACCESS KEY SERVER</p>
+  </header>
 
-  <!-- ALREADY USED SCREEN -->
-  <div class="used-screen" id="usedScreen">
-    <div class="used-icon">🚫</div>
+  <main class="board">
 
-    <h2 class="used-title">Link Already Used</h2>
-
-    <p class="used-desc">
-      This verification link has already revealed a key.
-      Refreshing, reopening, or sharing the same URL cannot
-      reveal another key. Return to Steps to create a new
-      verification link.
-    </p>
-
-    <button class="used-return" id="usedReturnBtn">
-      RETURN TO STEPS
-    </button>
-  </div>
-
-  <!-- NORMAL KEY SERVER SCREEN -->
-  <div id="mainScreen">
-
-    <div class="eyebrow">
-      <span class="dot"></span>
-      KEY VERIFICATION
+    <div class="board-top">
+      <div class="board-title">SECURITY CONTROL PANEL</div>
+      <div class="online"><i></i> SYSTEM ONLINE</div>
     </div>
 
-    <div class="icon" id="statusIcon">✓</div>
+    <!-- MAIN SCREEN -->
+    <section id="mainScreen" class="hidden">
 
-    <h2 id="heading">Generate Your Access Key</h2>
-
-    <p class="desc" id="description">
-      Press the button below to generate your secure access key.
-    </p>
-
-    <div class="keybox" id="keyBox">
-      <div class="keylabel">YOUR ACCESS KEY</div>
-      <div class="keyvalue" id="keyValue"></div>
-      <div class="keymeta" id="keyMeta">
-        Keep this key private.
+      <div class="hero">
+        <div class="hero-icon">🔐</div>
+        <h2>Secure Access Portal</h2>
+        <p>
+          Your secure session is ready.
+          Generate your access key to continue verification.
+        </p>
       </div>
-      <div class="countdown" id="countdown"></div>
-    </div>
 
-    <div class="actions">
-      <button class="primary" id="generateBtn">
+      <div class="stats">
+        <div class="stat">
+          <small>SERVER</small>
+          <strong class="good">ONLINE</strong>
+        </div>
+        <div class="stat">
+          <small>SECURITY</small>
+          <strong>ACTIVE</strong>
+        </div>
+        <div class="stat">
+          <small>VALIDITY</small>
+          <strong>180 SEC</strong>
+        </div>
+      </div>
+
+      <button class="action" id="generateBtn" onclick="generateKey()">
         GENERATE ACCESS KEY
       </button>
 
-      <button class="secondary" id="copyBtn">
+      <div class="message" id="errorBox"></div>
+
+    </section>
+
+    <!-- MISSING SCREEN -->
+    <section id="missingScreen" class="hidden">
+
+      <div class="hero">
+        <div class="hero-icon">🔒</div>
+        <h2>Access Session Required</h2>
+        <p>
+          A valid authorization session was not detected.
+          Return to the verification portal and create a fresh secure session.
+        </p>
+      </div>
+
+      <div class="stat">
+        <small>AUTHENTICATION STATUS</small>
+        <strong style="color:#ff8496">SESSION NOT DETECTED</strong>
+      </div>
+
+      <button class="action" onclick="returnToSteps()">
+        RETURN TO AUTHENTICATION
+      </button>
+
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="hidden">
+
+      <div class="hero">
+        <div class="hero-icon">✓</div>
+        <h2>Key Generated Successfully</h2>
+        <p>
+          Your secure access key is ready.
+          Copy the key and enter it on the verification page.
+        </p>
+      </div>
+
+      <div class="key-board">
+        <small>YOUR SECURE ACCESS KEY</small>
+        <div id="keyText">--------</div>
+      </div>
+
+      <button class="action" onclick="copyKey()">
         COPY ACCESS KEY
       </button>
 
-      <button class="return" id="returnBtn">
+      <div class="timer-board">
+        <small>KEY EXPIRATION COUNTDOWN</small>
+        <span id="countdown">03:00</span>
+      </div>
+
+      <p id="copyMessage" style="text-align:center;font-size:10px;color:var(--green);margin-top:13px"></p>
+
+      <button class="secondary" onclick="returnToSteps()">
         RETURN TO VERIFICATION
       </button>
-    </div>
 
-    <div class="note">
-      <span>⚠️</span>
-      <div>
-        <strong>Security Notice</strong><br>
-        Never share your access key or admin credentials.
-        Each verification link can reveal only one key.
+    </section>
+
+    <!-- USED SCREEN -->
+    <section id="usedScreen" class="hidden">
+
+      <div class="hero">
+        <div class="hero-icon">⚠</div>
+        <h2>Session Already Used</h2>
+        <p>
+          This authorization session has already been redeemed.
+          A new session is required to continue.
+        </p>
       </div>
-    </div>
 
-    <div class="message" id="message" role="status" aria-live="polite"></div>
+      <div class="stat">
+        <small>SESSION STATUS</small>
+        <strong style="color:#ff8496">ALREADY CONSUMED</strong>
+      </div>
 
-  </div>
-</section>
+      <button class="action" onclick="returnToSteps()">
+        CREATE NEW SESSION
+      </button>
 
-<footer>AYASH SECURITY SYSTEM</footer>
-</main>
+    </section>
+
+    <!-- CONNECTION ERROR -->
+    <section id="errorScreen" class="hidden">
+
+      <div class="hero">
+        <div class="hero-icon">⚠</div>
+        <h2>Server Connection Error</h2>
+        <p id="generalError">
+          Unable to connect to the secure server.
+          Please try again.
+        </p>
+      </div>
+
+      <button class="action" onclick="location.reload()">
+        RETRY CONNECTION
+      </button>
+
+      <button class="secondary" onclick="returnToSteps()">
+        RETURN TO VERIFICATION
+      </button>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <strong>AYASH SECURITY SYSTEM</strong>
+    <br>
+    SECURE ACCESS • ENCRYPTED SESSION • CONTROLLED ENTRY
+  </footer>
+
+</div>
 
 <script>
-"use strict";
+const API = "https://ayashsiri-key-api.ayaskanta98.workers.dev";
+const VERIFY_URL = "https://ayashsiri.github.io/Ayash-Verification/";
 
-/* CLOUDFLARE WORKER */
-const WORKER_URL =
-  "https://ayashsiri-key-api.ayaskanta98.workers.dev";
-
-/* VERIFICATION PAGE */
-const RETURN_URL =
-  "https://ayashsiri.github.io/Ayash-Verification/";
-
-/* READ TOKEN */
-const params = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(location.search);
 const linkToken = params.get("token");
 
-/* ELEMENTS */
-const mainScreen = document.getElementById("mainScreen");
-const usedScreen = document.getElementById("usedScreen");
-const usedReturnBtn = document.getElementById("usedReturnBtn");
-
-const generateBtn = document.getElementById("generateBtn");
-const copyBtn = document.getElementById("copyBtn");
-const returnBtn = document.getElementById("returnBtn");
-
-const keyBox = document.getElementById("keyBox");
-const keyValue = document.getElementById("keyValue");
-const keyMeta = document.getElementById("keyMeta");
-const countdown = document.getElementById("countdown");
-
-const message = document.getElementById("message");
-const heading = document.getElementById("heading");
-const description = document.getElementById("description");
-const statusIcon = document.getElementById("statusIcon");
-
 let generatedKey = "";
-let countdownTimer = null;
-let requestStarted = false;
+let countdownInterval = null;
 
-/* LOCAL MARKER FOR REFRESH / REOPEN IN THIS BROWSER */
-const usedStorageKey = linkToken
-  ? "ayash_used_token_" + linkToken
-  : null;
+function showScreen(id){
+  [
+    "mainScreen",
+    "missingScreen",
+    "resultScreen",
+    "usedScreen",
+    "errorScreen"
+  ].forEach(x=>{
+    document.getElementById(x).classList.add("hidden");
+  });
 
-/* SHOW ALREADY USED SCREEN */
-function showAlreadyUsed() {
-  clearInterval(countdownTimer);
-
-  mainScreen.style.display = "none";
-  usedScreen.classList.add("visible");
-
-  document.title = "Link Already Used | Ayash Sensy Pro";
+  document.getElementById(id).classList.remove("hidden");
 }
 
-/* RETURN TO STEPS */
-function returnToSteps() {
-  window.location.assign(RETURN_URL);
+function returnToSteps(){
+  location.href = VERIFY_URL;
 }
 
-usedReturnBtn.addEventListener("click", returnToSteps);
-
-/* MESSAGE */
-function showMessage(text) {
-  message.textContent = text;
-  message.classList.add("visible");
+function showError(message){
+  const box = document.getElementById("errorBox");
+  box.textContent = message;
+  box.style.display = "block";
 }
 
-function hideMessage() {
-  message.textContent = "";
-  message.classList.remove("visible");
-}
+async function generateKey(){
 
-/* ERROR DISPLAY */
-function showError(title, detail) {
-  heading.textContent = title;
-  description.textContent = detail;
+  if(!linkToken){
+    showScreen("missingScreen");
+    return;
+  }
 
-  statusIcon.textContent = "!";
-  statusIcon.style.color = "var(--pink)";
-  statusIcon.style.borderColor = "var(--pink)";
-}
+  const button = document.getElementById("generateBtn");
+  button.disabled = true;
+  button.textContent = "GENERATING SECURE KEY...";
 
-/* CHECK TOKEN */
-if (!linkToken) {
-  generateBtn.disabled = true;
-  generateBtn.textContent = "ACCESS TOKEN MISSING";
+  document.getElementById("errorBox").style.display = "none";
 
-  showError(
-    "Access Token Missing",
-    "Open this page using the unique Vplink generated from the Verification page."
-  );
+  try{
 
-  showMessage(
-    "TOKEN NOT FOUND — Your URL must contain ?token= followed by your unique token."
-  );
-}
+    const response = await fetch(API + "/api/keys/generate",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        token:linkToken
+      })
+    });
 
-/* CHECK LOCAL USED MARKER ON PAGE LOAD */
-if (linkToken && localStorage.getItem(usedStorageKey) === "yes") {
-  showAlreadyUsed();
-}
+    const data = await response.json();
 
-/* COUNTDOWN */
-function startCountdown(seconds) {
-  let remaining = Number(seconds) || 180;
-
-  clearInterval(countdownTimer);
-
-  function update() {
-    if (remaining <= 0) {
-      clearInterval(countdownTimer);
-      countdown.textContent = "KEY EXPIRED — Create a new verification link.";
-      keyMeta.textContent = "This key is no longer valid.";
+    if(response.status === 410){
+      showScreen("usedScreen");
       return;
     }
 
-    countdown.textContent =
-      "KEY VALID FOR: " + remaining + " SECONDS";
+    if(!response.ok || !data.success || !data.key){
+      throw new Error(data.error || "Key generation failed.");
+    }
+
+    generatedKey = data.key;
+
+    document.getElementById("keyText").textContent = generatedKey;
+
+    showScreen("resultScreen");
+
+    startCountdown(Number(data.expires_in) || 180);
+
+  }catch(error){
+
+    showError(error.message || "Unable to connect to secure server.");
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "GENERATE ACCESS KEY";
+
+  }
+}
+
+function startCountdown(seconds){
+
+  clearInterval(countdownInterval);
+
+  let remaining = seconds;
+
+  function update(){
+
+    const minutes = Math.floor(remaining/60);
+    const secs = remaining%60;
+
+    document.getElementById("countdown").textContent =
+      String(minutes).padStart(2,"0")+":"+
+      String(secs).padStart(2,"0");
+
+    if(remaining<=0){
+      clearInterval(countdownInterval);
+      document.getElementById("countdown").textContent = "EXPIRED";
+      document.getElementById("countdown").style.color = "var(--red)";
+      document.getElementById("copyMessage").textContent =
+        "Key validity has ended. Create a new authorization session.";
+      return;
+    }
 
     remaining--;
   }
 
   update();
-  countdownTimer = setInterval(update, 1000);
+  countdownInterval = setInterval(update,1000);
 }
 
-/* GENERATE KEY */
-generateBtn.addEventListener("click", async () => {
+async function copyKey(){
 
-  if (requestStarted || !linkToken) return;
+  if(!generatedKey) return;
 
-  requestStarted = true;
-  generateBtn.disabled = true;
-  generateBtn.textContent = "GENERATING KEY...";
-  hideMessage();
+  const message = document.getElementById("copyMessage");
 
-  try {
-
-    const response = await fetch(
-      WORKER_URL + "/api/keys/generate",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify({
-          token: linkToken
-        })
-      }
-    );
-
-    let data;
-
-    try {
-      data = await response.json();
-    } catch {
-      throw new Error("Server returned an invalid response.");
-    }
-
-    /* TOKEN ALREADY USED ON SERVER */
-    if (
-      response.status === 410 ||
-      data.error === "ALREADY LINK USED"
-    ) {
-      localStorage.setItem(usedStorageKey, "yes");
-      showAlreadyUsed();
-      return;
-    }
-
-    if (!response.ok || data.success !== true || !data.key) {
-      throw new Error(
-        data.error || "Key generation failed. Please try again."
-      );
-    }
-
-    /* MARK TOKEN AS USED IN THIS BROWSER */
-    localStorage.setItem(usedStorageKey, "yes");
-
-    generatedKey = data.key;
-
-    keyValue.textContent = generatedKey;
-    keyMeta.textContent =
-      "Server-issued key · Keep this key private.";
-
-    keyBox.classList.add("visible");
-    copyBtn.classList.add("visible");
-    returnBtn.classList.add("visible");
-
-    statusIcon.textContent = "✓";
-    statusIcon.style.color = "var(--cyan)";
-    statusIcon.style.borderColor = "var(--cyan)";
-
-    heading.textContent = "Access Key Generated";
-
-    description.textContent =
-      "Your secure access key is ready. Copy it and return to the Verification page.";
-
-    generateBtn.textContent = "KEY GENERATED";
-    generateBtn.disabled = true;
-
-    startCountdown(data.expires_in || 180);
-
-    showMessage(
-      "Success! Your key has been generated. This verification link cannot be used again."
-    );
-
-  } catch (error) {
-
-    showMessage(
-      error.message ||
-      "Server connection failed. Please try again."
-    );
-
-    generateBtn.textContent = "TRY AGAIN";
-    generateBtn.disabled = false;
-
-  } finally {
-    requestStarted = false;
-  }
-});
-
-/* COPY KEY */
-copyBtn.addEventListener("click", async () => {
-
-  if (!generatedKey) return;
-
-  try {
+  try{
     await navigator.clipboard.writeText(generatedKey);
-    copyBtn.textContent = "COPIED ✓";
-  } catch {
+    message.textContent = "✓ ACCESS KEY COPIED SUCCESSFULLY";
+  }catch(error){
 
-    const temporaryInput = document.createElement("textarea");
-    temporaryInput.value = generatedKey;
-    temporaryInput.style.position = "fixed";
-    temporaryInput.style.opacity = "0";
+    const area = document.createElement("textarea");
+    area.value = generatedKey;
+    document.body.appendChild(area);
+    area.select();
 
-    document.body.appendChild(temporaryInput);
-    temporaryInput.select();
-
-    try {
+    try{
       document.execCommand("copy");
-      copyBtn.textContent = "COPIED ✓";
-    } catch {
-      showMessage("Please select the key and copy it manually.");
+      message.textContent = "✓ ACCESS KEY COPIED SUCCESSFULLY";
+    }catch(e){
+      message.textContent = "Please copy the key manually.";
     }
 
-    temporaryInput.remove();
+    area.remove();
   }
-});
+}
 
-/* RETURN TO VERIFICATION */
-returnBtn.addEventListener("click", returnToSteps);
-
+/* INITIAL SESSION CHECK */
+if(!linkToken){
+  showScreen("missingScreen");
+}else{
+  showScreen("mainScreen");
+}
 </script>
+
 </body>
 </html>
